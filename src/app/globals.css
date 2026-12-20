@@ -1,0 +1,297 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist-mono";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+    --ease-snappy: cubic-bezier(0.23, 1, 0.32, 1);
+    --text-sm: 0.9375rem;
+    --text-sm--line-height: 1.45;
+    --text-xs: 0.8125rem;
+    --text-xs--line-height: 1.4;
+}
+
+@theme inline {
+    --spacing-control: var(--control);
+    --font-heading: var(--font-sans);
+    --font-sans: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+    --color-refusal: var(--refusal);
+    --color-refusal-wash: var(--refusal-wash);
+    --color-refusal-line: var(--refusal-line);
+    --color-ok: var(--ok);
+    --color-ok-wash: var(--ok-wash);
+    --color-ok-line: var(--ok-line);
+    --color-vest: var(--vest);
+    --color-vest-foreground: var(--vest-foreground);
+    --color-vest-ink: var(--vest-ink);
+    --color-hairline: var(--hairline);
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    --background: #f3f2ef;
+    --foreground: #1d1f22;
+    --card: #ffffff;
+    --card-foreground: #1d1f22;
+    --popover: #ffffff;
+    --popover-foreground: #1d1f22;
+    --primary: #1d1f22;
+    --primary-foreground: #ffffff;
+    --secondary: #ebe9e4;
+    --secondary-foreground: #1d1f22;
+    --muted: #ebe9e4;
+    --muted-foreground: #5b5e64;
+    --accent: #ebe9e4;
+    --accent-foreground: #1d1f22;
+    --destructive: #c3261b;
+    --refusal: #c3261b;
+    --refusal-wash: #fdecea;
+    --refusal-line: #f0b9b3;
+    --ok: #1f6e3f;
+    --ok-wash: #e8f3ec;
+    --ok-line: #b7dcc4;
+    --vest: #ff7a1a;
+    --vest-foreground: #1c1006;
+    --vest-ink: #963f00;
+    --panel-hi: #ff9a4d;
+    --panel-mid: #ff7a1a;
+    --panel-lo: #ef6406;
+    --panel-shine: rgb(255 255 255 / 0.38);
+    --panel-foreground: #1c1006;
+    --glow: color-mix(in oklab, var(--vest) 16%, transparent);
+    --hat-white: #ffffff;
+    --hat-white-edge: #565c63;
+    --hat-blue: #2f6fdb;
+    --hat-blue-edge: #1d4fa8;
+    --hat-green: #2e9d5b;
+    --hat-green-edge: #1f6e3f;
+    --hat-black: #2b2b2b;
+    --hat-black-edge: #000000;
+    --hat-grey: #9aa1a9;
+    --hat-grey-edge: #5e656d;
+    --hat-yellow: #f5c518;
+    --hat-yellow-edge: #a8830a;
+    --hairline: #e2e0db;
+    --border: #e2e0db;
+    --input: #8f8b84;
+    --ring: #2347d6;
+    --chart-1: #1d1f22;
+    --chart-2: #5b5e64;
+    --chart-3: #8a8d92;
+    --chart-4: #b5b7ba;
+    --chart-5: #d9dadb;
+    --radius: 0.625rem;
+    --sidebar: #ecebe7;
+    --sidebar-foreground: #1d1f22;
+    --sidebar-primary: #1d1f22;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #ffffff;
+    --sidebar-accent-foreground: #1d1f22;
+    --sidebar-border: #e2e0db;
+    --sidebar-ring: #2347d6;
+}
+
+.dark {
+    --background: #121315;
+    --foreground: #f1f0ec;
+    --card: #1e1f23;
+    --card-foreground: #f1f0ec;
+    --popover: #1e1f23;
+    --popover-foreground: #f1f0ec;
+    --primary: #ff7a1a;
+    --primary-foreground: #1c1006;
+    --secondary: #26282b;
+    --secondary-foreground: #f1f0ec;
+    --muted: #2b2d32;
+    --muted-foreground: #a6a8ad;
+    --accent: #26282b;
+    --accent-foreground: #f1f0ec;
+    --destructive: #ff8577;
+    --refusal: #ff8577;
+    --refusal-wash: #2a1714;
+    --refusal-line: #5c2a24;
+    --ok: #7fd19d;
+    --ok-wash: #16261c;
+    --ok-line: #2c4d37;
+    --vest-ink: #ffb27a;
+    --panel-hi: #a3470d;
+    --panel-mid: #8a3b0b;
+    --panel-lo: #6e2e08;
+    --panel-shine: rgb(255 190 140 / 0.1);
+    --panel-foreground: #fff1e4;
+    --glow: color-mix(in oklab, var(--vest) 12%, transparent);
+    --hat-white-edge: #b9bec4;
+    --hat-black: #4a4a4a;
+    --hat-black-edge: #9a9a9a;
+    --hairline: #33353a;
+    --border: #33353a;
+    --input: #70747b;
+    --ring: #7d97ff;
+    --chart-1: #f1f0ec;
+    --chart-2: #a6a8ad;
+    --chart-3: #6b6e73;
+    --chart-4: #4a4c50;
+    --chart-5: #2e3033;
+    --sidebar: #18191b;
+    --sidebar-foreground: #f1f0ec;
+    --sidebar-primary: #ff7a1a;
+    --sidebar-primary-foreground: #1c1006;
+    --sidebar-accent: #2a2c30;
+    --sidebar-accent-foreground: #f1f0ec;
+    --sidebar-border: #2d2f33;
+    --sidebar-ring: #7d97ff;
+}
+
+@layer base {
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+    }
+  html {
+    @apply font-sans;
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+    }
+  html.dark {
+    color-scheme: dark;
+    }
+  ::selection {
+    background: color-mix(in oklab, var(--vest) 35%, transparent);
+    color: var(--foreground);
+    }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+    }
+}
+:root {
+  --control: 2.75rem;
+}
+@media (width >= 48rem) {
+  :root {
+    --control: 2.5rem;
+  }
+}
+@layer components {
+  .site-glow {
+    background-color: var(--background);
+    background-image: radial-gradient(60rem 18rem at 0 0, var(--glow), transparent 70%);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+  @supports (animation-timeline: scroll()) {
+    .glow-header {
+      animation: header-edge linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 3rem;
+    }
+    @keyframes header-edge {
+      to {
+        box-shadow: 0 1px 0 var(--hairline), 0 8px 20px -16px rgb(0 0 0 / 0.35);
+      }
+    }
+  }
+  .vest-lit {
+    color: var(--panel-foreground);
+    background:
+      radial-gradient(26rem 16rem at 18% 8%, var(--panel-shine), transparent 60%),
+      linear-gradient(160deg, var(--panel-hi), var(--panel-mid) 48%, var(--panel-lo));
+  }
+  .icon-swap {
+    animation: icon-swap 220ms var(--ease-snappy);
+  }
+  @keyframes icon-swap {
+    from {
+      opacity: 0;
+      transform: scale(0.8) rotate(-30deg);
+      filter: blur(2px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .icon-swap {
+      animation: icon-fade 150ms ease;
+    }
+    @keyframes icon-fade {
+      from {
+        opacity: 0;
+      }
+    }
+  }
+  [data-panel] {
+    @apply rounded-xl border border-hairline bg-card px-4 pt-3.5 pb-2 shadow-xs md:px-5;
+  }
+  [data-form] [data-panel] {
+    @apply rounded-none border-0 bg-transparent p-0 shadow-none;
+  }
+}
+
+@media print {
+  html.dark {
+    color-scheme: light;
+  }
+  body {
+    background: #ffffff;
+    color: #111111;
+  }
+  main {
+    padding: 0;
+  }
+}
