@@ -7,27 +7,27 @@ export interface DirectoryFixture {
 }
 
 const asterionStaff = [
-  "nx-amara", "nx-ben", "nx-chen", "nx-dina", "nx-elena", "nx-farid", "nx-grace",
-  "nx-hiro", "nx-isla", "nx-jaya", "nx-kwame", "nx-marco",
+  "nx-amara", "nx-arjun", "nx-dilini", "nx-imran", "nx-ishara", "nx-jaya", "nx-kasun",
+  "nx-lahiru", "nx-nirmala", "nx-nuwan", "nx-sanduni", "nx-shehan",
 ];
 
 export const directoryFixture: DirectoryFixture = {
   employment: {
     ...Object.fromEntries(asterionStaff.map((id) => [id, "Active" as const])),
-    "nx-lena": "Active",
-    "nx-pieter": "Active",
+    "nx-tharushi": "Active",
+    "nx-malith": "Active",
   },
   clientAuthorised: {
-    "ORG-NWE": ["nx-jaya", "nx-kwame", "nx-lena", "nx-marco", "nx-grace", "nx-isla", "nx-elena"],
-    "ORG-CRE": ["nx-lena", "nx-marco", "nx-hiro"],
+    "ORG-NWE": ["nx-jaya", "nx-lahiru", "nx-tharushi", "nx-nuwan", "nx-dilini", "nx-ishara", "nx-nirmala"],
+    "ORG-CRE": ["nx-tharushi", "nx-nuwan", "nx-kasun"],
   },
   projectMembership: {
-    "nx-grace": ["PRJ-NW-101"],
-    "nx-isla": ["PRJ-NW-101"],
-    "nx-hiro": ["PRJ-CR-202"],
+    "nx-dilini": ["PRJ-NW-101"],
+    "nx-ishara": ["PRJ-NW-101"],
+    "nx-kasun": ["PRJ-CR-202"],
     "nx-jaya": ["PRJ-NW-101"],
-    "nx-kwame": ["PRJ-NW-101"],
-    "nx-lena": ["PRJ-NW-101", "PRJ-CR-202"],
-    "nx-marco": ["PRJ-CR-202", "PRJ-NW-101"],
+    "nx-lahiru": ["PRJ-NW-101"],
+    "nx-tharushi": ["PRJ-NW-101", "PRJ-CR-202"],
+    "nx-nuwan": ["PRJ-CR-202", "PRJ-NW-101"],
   },
 };

@@ -61,21 +61,21 @@ export async function seedWorld(db: Db, now: Date, passwords = parseAccountPassw
 
   const people: [string, string, string, OrgRole[], [string, string][]][] = [
     ["nx-amara", "Amara Perera", "ORG-AST", ["Author"], [["HR", "AST-1001"]]],
-    ["nx-ben", "Shehan Dissanayake", "ORG-AST", ["Reviewer"], [["HR", "AST-1002"]]],
-    ["nx-chen", "Arjun Sivakumar", "ORG-AST", ["Reviewer"], [["HR", "AST-1003"], ["HR-APAC", "SG-0457"]]],
-    ["nx-dina", "Sanduni Herath", "ORG-AST", ["Reviewer", "Author"], [["HR", "AST-1004"]]],
-    ["nx-elena", "Nirmala Abeysekera", "ORG-AST", ["KnowledgeSteward"], [["HR", "AST-1005"]]],
-    ["nx-farid", "Imran Mohideen", "ORG-AST", ["RegionalLead"], [["HR", "AST-1006"]]],
-    ["nx-grace", "Dilini Jayawardena", "ORG-AST", [], [["HR", "AST-1007"]]],
-    ["nx-hiro", "Kasun Wickramasinghe", "ORG-AST", [], [["HR", "AST-1008"]]],
-    ["nx-isla", "Ishara Weerasinghe", "ORG-AST", [], [["HR", "AST-1009"]]],
+    ["nx-shehan", "Shehan Dissanayake", "ORG-AST", ["Reviewer"], [["HR", "AST-1002"]]],
+    ["nx-arjun", "Arjun Sivakumar", "ORG-AST", ["Reviewer"], [["HR", "AST-1003"], ["HR-APAC", "SG-0457"]]],
+    ["nx-sanduni", "Sanduni Herath", "ORG-AST", ["Reviewer", "Author"], [["HR", "AST-1004"]]],
+    ["nx-nirmala", "Nirmala Abeysekera", "ORG-AST", ["KnowledgeSteward"], [["HR", "AST-1005"]]],
+    ["nx-imran", "Imran Mohideen", "ORG-AST", ["RegionalLead"], [["HR", "AST-1006"]]],
+    ["nx-dilini", "Dilini Jayawardena", "ORG-AST", [], [["HR", "AST-1007"]]],
+    ["nx-kasun", "Kasun Wickramasinghe", "ORG-AST", [], [["HR", "AST-1008"]]],
+    ["nx-ishara", "Ishara Weerasinghe", "ORG-AST", [], [["HR", "AST-1009"]]],
     ["nx-jaya", "Jaya Silva", "ORG-AST", [], [["HR", "AST-1010"]]],
-    ["nx-kwame", "Lahiru Karunaratne", "ORG-AST", [], [["HR", "AST-1011"]]],
-    ["nx-marco", "Nuwan Bandara", "ORG-AST", [], [["HR", "AST-1012"]]],
-    ["nx-lena", "Tharushi Gunasekara", "ORG-PTR", [], [["HR", "AST-0042"], ["PARTNER", "HP-117"]]],
-    ["nx-pieter", "Malith Gunawardena", "ORG-PTR", ["Author"], [["PARTNER", "HP-020"]]],
-    ["nx-nadia", "Fathima Rizwan", "ORG-NWE", [], [["CLIENT-NWE", "NWE-77"]]],
-    ["nx-owen", "Ruwan Fernando", "ORG-CRE", [], [["CLIENT-CRE", "CRE-12"]]],
+    ["nx-lahiru", "Lahiru Karunaratne", "ORG-AST", [], [["HR", "AST-1011"]]],
+    ["nx-nuwan", "Nuwan Bandara", "ORG-AST", [], [["HR", "AST-1012"]]],
+    ["nx-tharushi", "Tharushi Gunasekara", "ORG-PTR", [], [["HR", "AST-0042"], ["PARTNER", "HP-117"]]],
+    ["nx-malith", "Malith Gunawardena", "ORG-PTR", ["Author"], [["PARTNER", "HP-020"]]],
+    ["nx-fathima", "Fathima Rizwan", "ORG-NWE", [], [["CLIENT-NWE", "NWE-77"]]],
+    ["nx-ruwan", "Ruwan Fernando", "ORG-CRE", [], [["CLIENT-CRE", "CRE-12"]]],
   ];
 
   const procedure: SeedVersion[] = [
@@ -85,12 +85,12 @@ export async function seedWorld(db: Db, now: Date, passwords = parseAccountPassw
       status: "Superseded",
       revisions: [
         { sectionId: "SEC-ISO", authorId: "nx-amara", text: TEXT.isolation },
-        { sectionId: "SEC-TEST", authorId: "nx-pieter", text: TEXT.testV1 },
+        { sectionId: "SEC-TEST", authorId: "nx-malith", text: TEXT.testV1 },
       ],
-      requiredReviewers: ["nx-ben", "nx-chen"],
+      requiredReviewers: ["nx-shehan", "nx-arjun"],
       reviews: [
-        { reviewerId: "nx-ben", decision: "Approve", at: at(-21, "10:00"), comment: "Matches the 2024 rig trials." },
-        { reviewerId: "nx-chen", decision: "Approve", at: at(-21, "14:30"), comment: "" },
+        { reviewerId: "nx-shehan", decision: "Approve", at: at(-21, "10:00"), comment: "Matches the 2024 rig trials." },
+        { reviewerId: "nx-arjun", decision: "Approve", at: at(-21, "14:30"), comment: "" },
       ],
       approvedAt: at(-20, "09:00"),
       inForceFrom: at(-20, "09:00"),
@@ -103,12 +103,12 @@ export async function seedWorld(db: Db, now: Date, passwords = parseAccountPassw
       baseVersionId: "PT-v1",
       revisions: [
         { sectionId: "SEC-ISO", authorId: "nx-amara", text: TEXT.isolation },
-        { sectionId: "SEC-TEST", authorId: "nx-pieter", text: TEXT.testV2 },
+        { sectionId: "SEC-TEST", authorId: "nx-malith", text: TEXT.testV2 },
       ],
-      requiredReviewers: ["nx-ben", "nx-chen"],
+      requiredReviewers: ["nx-shehan", "nx-arjun"],
       reviews: [
-        { reviewerId: "nx-ben", decision: "Approve", at: at(-6, "11:00"), comment: "Longer hold agreed after the Q3 incident review." },
-        { reviewerId: "nx-chen", decision: "Approve", at: at(-6, "16:00"), comment: "" },
+        { reviewerId: "nx-shehan", decision: "Approve", at: at(-6, "11:00"), comment: "Longer hold agreed after the Q3 incident review." },
+        { reviewerId: "nx-arjun", decision: "Approve", at: at(-6, "16:00"), comment: "" },
       ],
       approvedAt: at(-5, "09:00"),
       inForceFrom: at(-5, "09:00"),
@@ -121,13 +121,13 @@ export async function seedWorld(db: Db, now: Date, passwords = parseAccountPassw
       scopeInstallationId: "INS-NW2",
       revisions: [
         { sectionId: "SEC-ISO", authorId: "nx-amara", text: TEXT.isolation },
-        { sectionId: "SEC-TEST", authorId: "nx-pieter", text: TEXT.testV2 },
-        { sectionId: "SEC-APP-NW", authorId: "nx-farid", text: TEXT.appendixNw2 },
+        { sectionId: "SEC-TEST", authorId: "nx-malith", text: TEXT.testV2 },
+        { sectionId: "SEC-APP-NW", authorId: "nx-imran", text: TEXT.appendixNw2 },
       ],
-      requiredReviewers: ["nx-ben", "nx-dina"],
+      requiredReviewers: ["nx-shehan", "nx-sanduni"],
       reviews: [
-        { reviewerId: "nx-ben", decision: "Approve", at: at(-3, "10:00"), comment: "" },
-        { reviewerId: "nx-dina", decision: "Approve", at: at(-3, "15:00"), comment: "Permit step confirmed with the terminal." },
+        { reviewerId: "nx-shehan", decision: "Approve", at: at(-3, "10:00"), comment: "" },
+        { reviewerId: "nx-sanduni", decision: "Approve", at: at(-3, "15:00"), comment: "Permit step confirmed with the terminal." },
       ],
       approvedAt: at(-2, "09:00"),
       inForceFrom: at(-2, "09:00"),
@@ -139,27 +139,27 @@ export async function seedWorld(db: Db, now: Date, passwords = parseAccountPassw
       baseVersionId: "PT-v2",
       revisions: [
         { sectionId: "SEC-ISO", authorId: "nx-amara", text: TEXT.isolation },
-        { sectionId: "SEC-TEST", authorId: "nx-dina", text: TEXT.testV4 },
+        { sectionId: "SEC-TEST", authorId: "nx-sanduni", text: TEXT.testV4 },
       ],
-      requiredReviewers: ["nx-ben", "nx-chen"],
-      reviews: [{ reviewerId: "nx-ben", decision: "Approve", at: at(-1, "12:00"), comment: "Staged hold is safer for old pipework." }],
+      requiredReviewers: ["nx-shehan", "nx-arjun"],
+      reviews: [{ reviewerId: "nx-shehan", decision: "Approve", at: at(-1, "12:00"), comment: "Staged hold is safer for old pipework." }],
     },
   ];
 
   const audit: [string, string, string, string][] = [
-    ["nx-elena", "publishVersion", "PT-v1", at(-20, "09:00")],
-    ["nx-grace", "bookSpecialist", "A-JAYA-1", at(-9, "10:00")],
-    ["nx-nadia", "recordClientDecision", "A-JAYA-1", at(-8, "15:00")],
-    ["nx-isla", "grantException", "EX-1", at(-6, "07:05")],
+    ["nx-nirmala", "publishVersion", "PT-v1", at(-20, "09:00")],
+    ["nx-dilini", "bookSpecialist", "A-JAYA-1", at(-9, "10:00")],
+    ["nx-fathima", "recordClientDecision", "A-JAYA-1", at(-8, "15:00")],
+    ["nx-ishara", "grantException", "EX-1", at(-6, "07:05")],
     ["nx-jaya", "submitInspectionRecord", "R-1", at(-6, "15:12")],
-    ["nx-elena", "publishVersion", "PT-v2", at(-5, "09:00")],
-    ["nx-grace", "submitInspectionRecord", "R-2", at(-4, "16:40")],
-    ["nx-elena", "publishVersion", "PT-v3-NW2", at(-2, "09:00")],
-    ["nx-grace", "bookSpecialist", "A-JAYA-2", at(-2, "11:00")],
-    ["nx-nadia", "recordClientDecision", "A-JAYA-2", at(-1, "09:30")],
-    ["nx-hiro", "bookSpecialist", "A-MARCO-CR", at(-1, "14:00")],
-    ["nx-grace", "bookSpecialist", "A-LENA-NW", at(-1, "16:00")],
-    ["nx-grace", "suspendAssignment", "A-JAYA-2", at(0, "06:00")],
+    ["nx-nirmala", "publishVersion", "PT-v2", at(-5, "09:00")],
+    ["nx-dilini", "submitInspectionRecord", "R-2", at(-4, "16:40")],
+    ["nx-nirmala", "publishVersion", "PT-v3-NW2", at(-2, "09:00")],
+    ["nx-dilini", "bookSpecialist", "A-JAYA-2", at(-2, "11:00")],
+    ["nx-fathima", "recordClientDecision", "A-JAYA-2", at(-1, "09:30")],
+    ["nx-kasun", "bookSpecialist", "A-NUWAN-CR", at(-1, "14:00")],
+    ["nx-dilini", "bookSpecialist", "A-THARUSHI-NW", at(-1, "16:00")],
+    ["nx-dilini", "suspendAssignment", "A-JAYA-2", at(0, "06:00")],
   ];
 
 
@@ -214,9 +214,9 @@ export async function seedWorld(db: Db, now: Date, passwords = parseAccountPassw
     { _id: "PRJ-CR-202", title: "Ceylon Ridge turbine survey", restricted: true, clientOrgId: "ORG-CRE", installationIds: ["INS-CR1"] },
   ]);
   await m.ProjectMgr.Membership.insertMany([
-    { projectCode: "PRJ-NW-101", nexusId: "nx-grace", role: "ProjectManager", from: date(-120), to: null },
-    { projectCode: "PRJ-NW-101", nexusId: "nx-isla", role: "Supervisor", from: date(-120), to: null },
-    { projectCode: "PRJ-CR-202", nexusId: "nx-hiro", role: "ProjectManager", from: date(-90), to: null },
+    { projectCode: "PRJ-NW-101", nexusId: "nx-dilini", role: "ProjectManager", from: date(-120), to: null },
+    { projectCode: "PRJ-NW-101", nexusId: "nx-ishara", role: "Supervisor", from: date(-120), to: null },
+    { projectCode: "PRJ-CR-202", nexusId: "nx-kasun", role: "ProjectManager", from: date(-90), to: null },
   ]);
 
   await m.PersonMgr.Skill.insertMany([
@@ -243,16 +243,16 @@ export async function seedWorld(db: Db, now: Date, passwords = parseAccountPassw
   await m.PersonMgr.Certification.insertMany([
     { _id: "CERT-PV-2201", nexusId: "nx-jaya", skillCode: "PV", validFrom: date(-400), validTo: date(300) },
     { _id: "CERT-NDT-3310", nexusId: "nx-jaya", skillCode: "NDT", validFrom: date(-200), validTo: date(500) },
-    { _id: "CERT-NDT-1187", nexusId: "nx-kwame", skillCode: "NDT", validFrom: date(-363), validTo: date(2) },
-    { _id: "CERT-NDT-4021", nexusId: "nx-lena", skillCode: "NDT", validFrom: date(-150), validTo: date(400) },
-    { _id: "CERT-NDT-2764", nexusId: "nx-marco", skillCode: "NDT", validFrom: date(-90), validTo: date(640) },
+    { _id: "CERT-NDT-1187", nexusId: "nx-lahiru", skillCode: "NDT", validFrom: date(-363), validTo: date(2) },
+    { _id: "CERT-NDT-4021", nexusId: "nx-tharushi", skillCode: "NDT", validFrom: date(-150), validTo: date(400) },
+    { _id: "CERT-NDT-2764", nexusId: "nx-nuwan", skillCode: "NDT", validFrom: date(-90), validTo: date(640) },
   ]);
   await m.PersonMgr.Experience.insertMany([
     { nexusId: "nx-jaya", skillCode: "PV", inspectionsCompleted: 42 },
     { nexusId: "nx-jaya", skillCode: "NDT", inspectionsCompleted: 30 },
-    { nexusId: "nx-kwame", skillCode: "NDT", inspectionsCompleted: 12 },
-    { nexusId: "nx-lena", skillCode: "NDT", inspectionsCompleted: 25 },
-    { nexusId: "nx-marco", skillCode: "NDT", inspectionsCompleted: 57 },
+    { nexusId: "nx-lahiru", skillCode: "NDT", inspectionsCompleted: 12 },
+    { nexusId: "nx-tharushi", skillCode: "NDT", inspectionsCompleted: 25 },
+    { nexusId: "nx-nuwan", skillCode: "NDT", inspectionsCompleted: 57 },
   ]);
 
   await m.ProcedureMgr.Procedure.insertMany([{ _id: "PROC-PT", title: "Pressure test of compressor pipework", discipline: "Mechanical" }]);
@@ -316,12 +316,12 @@ export async function seedWorld(db: Db, now: Date, passwords = parseAccountPassw
       ],
     }),
     assignment({
-      assignmentId: "A-MARCO-CR", nexusId: "nx-marco", projectCode: "PRJ-CR-202", installationId: "INS-CR1", skillCode: "NDT",
+      assignmentId: "A-NUWAN-CR", nexusId: "nx-nuwan", projectCode: "PRJ-CR-202", installationId: "INS-CR1", skillCode: "NDT",
       start: at(1, "08:00"), end: at(1, "12:00"), accessIssued: false,
       history: [{ status: "Confirmed", at: at(-1, "14:00") }],
     }),
     assignment({
-      assignmentId: "A-LENA-NW", nexusId: "nx-lena", projectCode: "PRJ-NW-101", installationId: "INS-NW2", skillCode: "NDT",
+      assignmentId: "A-THARUSHI-NW", nexusId: "nx-tharushi", projectCode: "PRJ-NW-101", installationId: "INS-NW2", skillCode: "NDT",
       start: at(2, "09:00"), end: at(2, "13:00"), accessIssued: false,
       history: [{ status: "Confirmed", at: at(-1, "16:00") }],
     }),
@@ -331,7 +331,7 @@ export async function seedWorld(db: Db, now: Date, passwords = parseAccountPassw
     {
       _id: "EX-1",
       projectCode: "PRJ-NW-101",
-      authoriserId: "nx-isla",
+      authoriserId: "nx-ishara",
       versionId: "PT-v1",
       sectionId: "SEC-ISO",
       reason: "Valve V-102 seized on site. Isolate at V-103 instead, confirmed by phone with the site lead.",
